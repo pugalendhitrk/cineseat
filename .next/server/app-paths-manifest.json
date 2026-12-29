@@ -1,0 +1,4 @@
+{
+  "/api/reelbot/route": "app/api/reelbot/route.js",
+  "/showtimes/[id]/page": "app/showtimes/[id]/page.js"
+}
