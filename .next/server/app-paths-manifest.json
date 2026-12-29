@@ -1,4 +1,7 @@
 {
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/bookings/cancel/route": "app/api/bookings/cancel/route.js",
   "/api/reelbot/route": "app/api/reelbot/route.js",
+  "/page": "app/page.js",
   "/showtimes/[id]/page": "app/showtimes/[id]/page.js"
 }

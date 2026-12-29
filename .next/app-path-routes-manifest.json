@@ -1,0 +1,7 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/api/bookings/cancel/route": "/api/bookings/cancel",
+  "/api/reelbot/route": "/api/reelbot",
+  "/page": "/",
+  "/showtimes/[id]/page": "/showtimes/[id]"
+}

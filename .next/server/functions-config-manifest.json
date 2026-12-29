@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/bookings/cancel": {},
+    "/api/reelbot": {
+      "maxDuration": 30
+    }
+  }
+}

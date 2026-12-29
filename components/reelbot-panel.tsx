@@ -81,13 +81,17 @@ export function ReelBotPanel() {
       )}
 
       <form onSubmit={handleSubmit} className="reelbot__form">
-        {/* AUDIT NOTE (Section G): this input has no associated label.
-            Deliberate - axe-core is meant to find it. Do not fix it early.
-            (No placeholder either: axe accepts a placeholder as an accessible name.) */}
+        {/* FIXED in Section G: a placeholder is not a label. It disappears
+            the moment you type, and many screen readers ignore it. */}
+        <label className="visually-hidden" htmlFor="reelbot-input">
+          Ask ReelBot a question
+        </label>
         <input
+          id="reelbot-input"
           className="reelbot__input"
           value={input}
           onChange={handleInputChange}
+          placeholder="Ask ReelBot..."
           autoComplete="off"
         />
         <button type="submit" className="button" disabled={status !== "ready"}>
