@@ -83,7 +83,7 @@ stages:
             artifact: cineseat
           - task: AzureWebApp@1
             inputs:
-              azureSubscription: 'my-service-connection'
+              azureSubscription: 'my-service-connection-cine-seat'
               appType: 'webAppLinux'
               appName: '$(webAppName)'
               package: '$(Pipeline.Workspace)/cineseat'
