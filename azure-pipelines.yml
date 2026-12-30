@@ -16,7 +16,7 @@ variables:
   - name: nodeVersion
     value: '20.x'
   - name: webAppName
-    value: 'pugalendhi-cineseat'
+    value: 'cine-seat'
 
 stages:
 - stage: Build_Test
