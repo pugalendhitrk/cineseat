@@ -39,11 +39,21 @@ stages:
       displayName: Run tests
       env:
         DATABASE_URL: $(DATABASE_URL)
+        AUTH_GOOGLE_ID: $(AUTH_GOOGLE_ID)
+        AUTH_GOOGLE_SECRET: $(AUTH_GOOGLE_SECRET)
+        AUTH_SECRET: $(AUTH_SECRET)
+        GROQ_API_KEY: $(GROQ_API_KEY)
+        GROQ_MODEL: $(GROQ_MODEL)
 
     - script: npm run build
       displayName: Build Next.js app
       env:
         DATABASE_URL: $(DATABASE_URL)
+        AUTH_GOOGLE_ID: $(AUTH_GOOGLE_ID)
+        AUTH_GOOGLE_SECRET: $(AUTH_GOOGLE_SECRET)
+        AUTH_SECRET: $(AUTH_SECRET)
+        GROQ_API_KEY: $(GROQ_API_KEY)
+        GROQ_MODEL: $(GROQ_MODEL)
         NEXT_TELEMETRY_DISABLED: '1'
 
     # Keep only production dependencies and the files needed to run the app
