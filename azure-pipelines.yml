@@ -87,5 +87,5 @@ stages:
               appType: 'webAppLinux'
               appName: '$(webAppName)'
               package: '$(Pipeline.Workspace)/cineseat'
-              appSettings: '-DATABASE_URL "$(DATABASE_URL)" -AUTH_GOOGLE_ID "$(AUTH_GOOGLE_ID)" -AUTH_GOOGLE_SECRET "$(AUTH_GOOGLE_SECRET)" -AUTH_SECRET "$(AUTH_SECRET)" -GROQ_API_KEY "$(GROQ_API_KEY)" -GROQ_MODEL "$(GROQ_MODEL)" -NODE_ENV production -SCM_DO_BUILD_DURING_DEPLOYMENT false'
+              appSettings: '-DATABASE_URL "$(DATABASE_URL)" -AUTH_GOOGLE_ID "$(AUTH_GOOGLE_ID)" -AUTH_GOOGLE_SECRET "$(AUTH_GOOGLE_SECRET)" -AUTH_SECRET "$(AUTH_SECRET)" -AUTH_TRUST_HOST true -GROQ_API_KEY "$(GROQ_API_KEY)" -GROQ_MODEL "$(GROQ_MODEL)" -NODE_ENV production -SCM_DO_BUILD_DURING_DEPLOYMENT false'
               startUpCommand: 'npm run start'
