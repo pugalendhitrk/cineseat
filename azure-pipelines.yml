@@ -14,7 +14,7 @@ pool:
 variables:
   - group: cineseat-secrets
   - name: nodeVersion
-    value: '20.x'
+    value: '24.x'
   - name: webAppName
     value: 'cine-seat'
 
@@ -49,25 +49,14 @@ stages:
       displayName: Build Next.js app
       env:
         DATABASE_URL: $(DATABASE_URL)
-        AUTH_GOOGLE_ID: $(AUTH_GOOGLE_ID)
-        AUTH_GOOGLE_SECRET: $(AUTH_GOOGLE_SECRET)
         AUTH_SECRET: $(AUTH_SECRET)
-        GROQ_API_KEY: $(GROQ_API_KEY)
-        GROQ_MODEL: $(GROQ_MODEL)
         NEXT_TELEMETRY_DISABLED: '1'
-
-    # Keep only production dependencies and the files needed to run the app
-    - script: |
-        npm prune --omit=dev
-        mkdir -p $(Build.ArtifactStagingDirectory)/app
-        cp -r .next public package.json package-lock.json node_modules next.config.* $(Build.ArtifactStagingDirectory)/app/ 2>/dev/null || true
-      displayName: Prepare deployment folder
 
     - task: PublishPipelineArtifact@1
       inputs:
-        targetPath: '$(Build.ArtifactStagingDirectory)/app'
+        targetPath: '$(System.DefaultWorkingDirectory)'
         artifact: 'cineseat'
-      displayName: Publish artifact
+      displayName: Publish app artifact
 
 - stage: Deploy
   dependsOn: Build_Test
