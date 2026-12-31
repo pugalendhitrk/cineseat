@@ -49,12 +49,27 @@ stages:
       displayName: Build Next.js app
       env:
         DATABASE_URL: $(DATABASE_URL)
+        AUTH_GOOGLE_ID: $(AUTH_GOOGLE_ID)
+        AUTH_GOOGLE_SECRET: $(AUTH_GOOGLE_SECRET)
         AUTH_SECRET: $(AUTH_SECRET)
+        GROQ_API_KEY: $(GROQ_API_KEY)
+        GROQ_MODEL: $(GROQ_MODEL)
         NEXT_TELEMETRY_DISABLED: '1'
+
+    - script: |
+        set -e
+        STAGE=$(Build.ArtifactStagingDirectory)/app
+        mkdir -p $STAGE/.next
+        cp -r .next/standalone/. $STAGE/
+        cp -r .next/static $STAGE/.next/static
+        cp -r public $STAGE/public
+        test -f $STAGE/server.js
+        ls -la $STAGE
+      displayName: Assemble standalone app
 
     - task: PublishPipelineArtifact@1
       inputs:
-        targetPath: '$(System.DefaultWorkingDirectory)'
+        targetPath: '$(Build.ArtifactStagingDirectory)/app'
         artifact: 'cineseat'
       displayName: Publish app artifact
 
